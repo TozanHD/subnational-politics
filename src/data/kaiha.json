@@ -669,19 +669,19 @@
    "fetchedAt": "2026-11-10"
   },
   "山梨県": {
-   "url": "https://www.pref.yamanashi.jp/documents/120080/kaihabetumeibo_20261112.pdf",
+   "url": "https://www.pref.yamanashi.jp/documents/120080/kaihabetumeibo_20261201.pdf",
    "kaiha": [
     {
      "name": "自由民主党政風やまなし",
-     "seats": 15
+     "seats": 14
     },
     {
      "name": "自由民主党新緑の会",
-     "seats": 6
+     "seats": 7
     },
     {
      "name": "未来やまなし",
-     "seats": 4
+     "seats": 5
     },
     {
      "name": "自由民主党・開の国",
@@ -690,6 +690,10 @@
     {
      "name": "日本共産党",
      "seats": 2
+    },
+    {
+     "name": "無所属",
+     "seats": 1
     },
     {
      "name": "えがお夢",
@@ -704,8 +708,7 @@
      "seats": 1
     }
    ],
-   "fetchedAt": "2026-11-16",
-   "stale": true
+   "fetchedAt": "2026-12-07"
   },
   "長野県": {
    "url": "https://www.pref.nagano.lg.jp/gikai/gikai/giin/toha.html",
@@ -768,22 +771,22 @@
    "kaiha": [
     {
      "name": "自民改革会議",
-     "seats": 39
+     "seats": 38
     },
     {
      "name": "ふじのくに県民クラブ",
-     "seats": 17
+     "seats": 16
     },
     {
      "name": "無所属",
-     "seats": 6
+     "seats": 7
     },
     {
      "name": "公明党静岡県議団",
      "seats": 5
     }
    ],
-   "fetchedAt": "2026-11-10"
+   "fetchedAt": "2026-12-07"
   },
   "愛知県": {
    "url": "https://www.pref.aichi.jp/site/gikai/giin-kaiha.html",
@@ -1582,7 +1585,7 @@
    "kaiha": [
     {
      "name": "宮崎県議会自由民主党",
-     "seats": 24
+     "seats": 23
     },
     {
      "name": "公明党宮崎県議団",
@@ -1605,7 +1608,7 @@
      "seats": 1
     }
    ],
-   "fetchedAt": "2026-11-23"
+   "fetchedAt": "2026-12-07"
   },
   "鹿児島県": {
    "url": "https://www.pref.kagoshima.jp/aa02/gikai/giin/kaiha/index.html",
