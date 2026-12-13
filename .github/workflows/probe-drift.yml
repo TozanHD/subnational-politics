@@ -1,0 +1,35 @@
+name: 実態との差の確認（一時）
+on:
+  push:
+    branches: [ccr-89053b95-9m18i5]
+    paths: [".github/workflows/probe-drift.yml"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: 本番と同じ取得を実行し、いま公開中のデータとの差を保存する
+        run: |
+          mkdir -p probe
+          python scripts/update_data.py 2>&1 | tee probe/soumu.log || true
+          python scripts/kaiha/update_kaiha.py 2>&1 | tee probe/kaiha.log || true
+          python scripts/governors/update_governors.py 2>&1 | tee probe/governors.log || true
+          cp kaiha-report.md probe/ 2>/dev/null || true
+          git diff --stat -- src > probe/diff-stat.txt
+          git diff -- src/data/governors.json src/data/latest.json > probe/diff-gov-latest.patch
+          git diff -- src/data/kaiha.json > probe/diff-kaiha.patch
+          git checkout -- src
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe
+          git commit -m "調査結果を保存" || exit 0
+          git pull --rebase
+          git push
